@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admissions | Crea Skill Institute</title>
+  <meta name="description" content="Upcoming batch schedules, admission process, brochure download, and enquiry form at Crea Skill Institute." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Admissions</span></div>
+        <h1>Admissions & Upcoming Batch Schedules</h1>
+        <p>Enroll in upcoming weekday, evening, or weekend cohorts across Technology, Creative & Digital, and Vocational tracks.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:20px;">
+          <a href="#enquiry" class="btn btn-primary">Fill Admission Enquiry</a>
+          <button type="button" class="btn btn-white" data-download-brochure="all">⬇ Download Full Course Brochure</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMISSION STEPS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">Simple 4-Step Enrollment</span>
+          <h2>How to Join Crea Skill Institute</h2>
+        </div>
+        <div class="grid-4">
+          <div class="card"><div class="icon-box">1</div><h3>Program Counselling</h3><p>Discuss your goals and current skill level with an advisor to pick the right track.</p></div>
+          <div class="card"><div class="icon-box teal">2</div><h3>Batch Selection</h3><p>Choose a weekday, evening, or weekend cohort that fits your college or work schedule.</p></div>
+          <div class="card"><div class="icon-box slate">3</div><h3>Registration</h3><p>Complete enrollment formalities and receive LMS, lab setup, and pre-work access.</p></div>
+          <div class="card"><div class="icon-box">4</div><h3>Kickoff & Labs</h3><p>Join your orientation session and begin building weekly hands-on projects.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPCOMING BATCHES -->
+    <section class="section section-light" id="batches">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow teal">2026–27 Cohort Dates</span>
+          <h2>Upcoming Batch Schedules</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Program</th><th>Track</th><th>Start Date</th><th>Timing</th><th>Mode</th><th>Seats</th><th>Enquire</th></tr>
+            </thead>
+            <tbody id="admBatchesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMISSION ENQUIRY FORM -->
+    <section class="section" id="enquiry">
+      <div class="container" style="max-width:860px;">
+        <div class="form-card">
+          <div style="text-align:center; margin-bottom:24px;">
+            <span class="eyebrow">Admissions Desk</span>
+            <h2>Admission & Course Enquiry Form</h2>
+            <p style="color:var(--text-muted);">Submit your details to receive syllabus PDFs, fee options, and a free counseling call.</p>
+          </div>
+          <form id="admSkillForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="adName">Full Name *</label>
+                <input class="form-control" id="adName" required placeholder="Your full name" />
+                <span class="error-msg">Please enter your full name.</span>
+              </div>
+              <div class="form-group">
+                <label for="adPhone">Mobile Number *</label>
+                <input class="form-control" id="adPhone" type="tel" required placeholder="10-digit mobile number" />
+                <span class="error-msg">Enter a valid 10-digit mobile number.</span>
+              </div>
+              <div class="form-group">
+                <label for="adEmail">Email Address *</label>
+                <input class="form-control" id="adEmail" type="email" required placeholder="you@example.com" />
+                <span class="error-msg">Enter a valid email address.</span>
+              </div>
+              <div class="form-group">
+                <label for="adCourse">Select Course *</label>
+                <select class="form-control" id="adCourse" required>
+                  <option value="">-- Choose Course --</option>
+                </select>
+                <span class="error-msg">Please select a course.</span>
+              </div>
+              <div class="form-group">
+                <label for="adAudience">Learner Category *</label>
+                <select class="form-control" id="adAudience" required>
+                  <option value="">-- Select Category --</option>
+                  <option>College Student</option>
+                  <option>Fresh Graduate</option>
+                  <option>Working Professional</option>
+                  <option>Career Changer</option>
+                  <option>Beginner Learning Technology</option>
+                </select>
+                <span class="error-msg">Please select your category.</span>
+              </div>
+              <div class="form-group">
+                <label for="adBatch">Preferred Schedule</label>
+                <select class="form-control" id="adBatch">
+                  <option>Weekday Morning / Afternoon</option>
+                  <option>Weekday Evening (Working Professionals)</option>
+                  <option>Weekend (Saturday & Sunday)</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="adGoals">Your Learning Goals (Optional)</label>
+                <textarea class="form-control" id="adGoals" rows="3" placeholder="Tell us about your background or target role..."></textarea>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:20px;">
+              <button type="submit" class="btn btn-primary">Submit Admission Enquiry</button>
+              <button type="button" class="btn btn-outline" data-download-brochure="all">⬇ Download Full Brochure</button>
+            </div>
+            <div id="adStatus" style="display:none;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION -->
+    <section class="section section-light">
+      <div class="container" style="max-width:860px;">
+        <div class="section-header center">
+          <span class="eyebrow">FAQs</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="accordion" id="admFaqAccordion"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const D = window.CREA_SKILL_DATA;
+
+      document.getElementById("admBatchesBody").innerHTML = D.batches.map(b => `
+        <tr>
+          <td><strong>${b.course}</strong></td>
+          <td>${b.track}</td>
+          <td>${b.start}</td>
+          <td>${b.schedule}</td>
+          <td>${b.mode}</td>
+          <td><span class="eyebrow teal" style="margin:0; font-size:0.72rem;">${b.seats}</span></td>
+          <td><a href="#enquiry" class="btn btn-primary btn-sm">Enquire</a></td>
+        </tr>
+      `).join("");
+
+      const sel = document.getElementById("adCourse");
+      const qCourse = new URLSearchParams(window.location.search).get("course") || "";
+      D.courses.forEach(c => {
+        const o = document.createElement("option");
+        o.value = c.id;
+        o.textContent = `${c.name} (${c.duration})`;
+        if (c.id === qCourse) o.selected = true;
+        sel.appendChild(o);
+      });
+
+      const acc = document.getElementById("admFaqAccordion");
+      acc.innerHTML = D.faqs.map(f => `
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger"><span>${f.q}</span><span class="accordion-icon">+</span></button>
+          <div class="accordion-panel"><div class="accordion-body">${f.a}</div></div>
+        </div>
+      `).join("");
+      window.bindAccordions(acc);
+
+      window.bindValidatedForm("admSkillForm", "adStatus", (form) => {
+        const name = form.querySelector("#adName").value.trim();
+        return `Thank you, ${name}! Your admission enquiry has been submitted. Our counseling team will contact you within 24 hours.`;
+      });
+    });
+  </script>
+</body>
+</html>

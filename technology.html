@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technology Programs | Crea Skill Institute</title>
+  <meta name="description" content="Build production engineering, data science, cloud infrastructure, and cybersecurity skills through mentored capstone labs." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Technology Programs</span></div>
+        <span class="eyebrow teal">Software, AI, Data, Cloud & Security</span>
+        <h1>Technology Training Programs</h1>
+        <p>Build production engineering, data science, cloud infrastructure, and cybersecurity skills through mentored capstone labs.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-3" id="trackCoursesGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const list = window.CREA_SKILL_DATA.courses.filter(c => c.track === "technology");
+      document.getElementById("trackCoursesGrid").innerHTML = list.map(c => `
+        <div class="card card-media">
+          <div class="card-media-img"><img src="${c.img}" alt="${c.name}" loading="lazy" /></div>
+          <div class="card-media-body">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="eyebrow" style="margin:0; font-size:0.7rem;">${c.skillLevel}</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--accent-dark);">⏱ ${c.duration}</span>
+            </div>
+            <h3>${c.name}</h3>
+            <p style="margin-bottom:10px;">${c.overview}</p>
+            <div class="tag-row">${c.tools.map(t => `<span class="tech-tag">${t}</span>`).join("")}</div>
+            <div style="display:flex; gap:8px; margin-top:auto;">
+              <a href="courses/${c.id}.html" class="btn btn-primary btn-sm">Full Syllabus</a>
+              <button type="button" class="btn btn-outline btn-sm" data-download-brochure="${c.id}">⬇ Brochure</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

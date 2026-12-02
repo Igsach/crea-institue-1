@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Training Programs | Crea Skill Institute</title>
+  <meta name="description" content="Search, filter, and compare all 16 technology, creative digital, and professional courses at Crea Skill Institute." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Training Programs</span></div>
+        <h1>Training Programs (All 16 Courses)</h1>
+        <p>Search by skill or tool, filter by track, download individual course brochures, or select up to 3 courses to compare side-by-side.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="toolbar">
+          <div class="filter-pills" id="progTrackFilters">
+            <button class="filter-btn active" data-track="all">All Programs (16)</button>
+            <button class="filter-btn" data-track="technology">Technology (8)</button>
+            <button class="filter-btn" data-track="creative-digital">Creative & Digital (4)</button>
+            <button class="filter-btn" data-track="professional">Professional & Vocational (4)</button>
+          </div>
+          <input type="search" id="progSearch" class="form-control" style="min-width:260px; flex:1; max-width:360px;" placeholder="Search course or tool (e.g., Python, Figma, Excel)..." />
+        </div>
+
+        <div class="grid-3" id="allProgramsGrid"></div>
+
+        <!-- Sticky Comparison Bar -->
+        <div class="compare-bar" id="compareBar">
+          <div>
+            <strong id="compareCountText">0 courses selected for comparison</strong>
+            <span style="display:block; font-size:0.82rem; color:#CBD5E1;">Select 2 or 3 courses using "+ Compare" on any card.</span>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button type="button" class="btn btn-teal btn-sm" id="openCompareBtn">Compare Selected</button>
+            <button type="button" class="btn btn-white btn-sm" id="clearCompareBtn">Clear</button>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Comparison Section -->
+        <div id="comparisonSection" style="display:none; margin-top:44px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h2>Side-by-Side Course Comparison</h2>
+            <button type="button" class="btn btn-outline btn-sm" id="closeCompareSection">Hide Comparison</button>
+          </div>
+          <div class="table-wrap" id="comparisonTableWrap"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const D = window.CREA_SKILL_DATA;
+      const grid = document.getElementById("allProgramsGrid");
+      const search = document.getElementById("progSearch");
+      const btns = document.querySelectorAll("#progTrackFilters .filter-btn");
+      const compareBar = document.getElementById("compareBar");
+      const compareText = document.getElementById("compareCountText");
+      const compSec = document.getElementById("comparisonSection");
+      const compWrap = document.getElementById("comparisonTableWrap");
+
+      let currentTrack = "all";
+      let compareIds = [];
+
+      function updateCompareUI() {
+        compareBar.classList.toggle("visible", compareIds.length > 0);
+        compareText.textContent = `${compareIds.length} of 3 course${compareIds.length === 1 ? "" : "s"} selected for comparison`;
+      }
+
+      function render() {
+        const q = search.value.trim().toLowerCase();
+        const list = D.courses.filter(c => {
+          const okTrack = currentTrack === "all" || c.track === currentTrack;
+          const okQ = !q || c.name.toLowerCase().includes(q) || c.overview.toLowerCase().includes(q) || c.tools.some(t => t.toLowerCase().includes(q));
+          return okTrack && okQ;
+        });
+
+        if (!list.length) {
+          grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center;"><h3>No matching programs found</h3><p>Try searching another skill keyword or reset filters.</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(c => {
+          const isSelected = compareIds.includes(c.id);
+          return `
+            <div class="card card-media">
+              <div class="card-media-img"><img src="${c.img}" alt="${c.name}" loading="lazy" /></div>
+              <div class="card-media-body">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                  <span class="eyebrow" style="margin:0; font-size:0.7rem;">${c.trackLabel}</span>
+                  <span style="font-size:0.8rem; font-weight:700; color:var(--accent-dark);">⏱ ${c.duration}</span>
+                </div>
+                <h3>${c.name}</h3>
+                <p style="font-size:0.82rem; font-weight:600; color:var(--primary); margin-bottom:6px;">Level: ${c.skillLevel}</p>
+                <p style="margin-bottom:10px;">${c.overview}</p>
+                <div class="tag-row">${c.tools.slice(0, 4).map(t => `<span class="tech-tag">${t}</span>`).join("")}</div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:auto;">
+                  <a href="courses/${c.id}.html" class="btn btn-primary btn-sm">Details</a>
+                  <button type="button" class="btn btn-outline btn-sm compare-toggle-btn" data-id="${c.id}">
+                    ${isSelected ? "✓ Added" : "+ Compare"}
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" data-download-brochure="${c.id}">⬇ Brochure</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        grid.querySelectorAll(".compare-toggle-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            if (compareIds.includes(id)) {
+              compareIds = compareIds.filter(x => x !== id);
+            } else {
+              if (compareIds.length >= 3) {
+                alert("You can compare up to 3 courses at a time.");
+                return;
+              }
+              compareIds.push(id);
+            }
+            updateCompareUI();
+            render();
+          });
+        });
+      }
+
+      document.getElementById("openCompareBtn").addEventListener("click", () => {
+        if (compareIds.length < 2) {
+          alert("Please select at least 2 courses to compare.");
+          return;
+        }
+        const selected = compareIds.map(id => D.courses.find(c => c.id === id));
+        compWrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                ${selected.map(c => `<th>${c.name}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Category Track</strong></td>${selected.map(c => `<td>${c.trackLabel}</td>`).join("")}</tr>
+              <tr><td><strong>Duration</strong></td>${selected.map(c => `<td>${c.duration}</td>`).join("")}</tr>
+              <tr><td><strong>Skill Level</strong></td>${selected.map(c => `<td>${c.skillLevel}</td>`).join("")}</tr>
+              <tr><td><strong>Batch Mode</strong></td>${selected.map(c => `<td>${c.mode}</td>`).join("")}</tr>
+              <tr><td><strong>Eligibility</strong></td>${selected.map(c => `<td>${c.eligibility}</td>`).join("")}</tr>
+              <tr><td><strong>Tools & Tech</strong></td>${selected.map(c => `<td>${c.tools.join(", ")}</td>`).join("")}</tr>
+              <tr><td><strong>Capstone Projects</strong></td>${selected.map(c => `<td>${c.projects.join("; ")}</td>`).join("")}</tr>
+              <tr><td><strong>Action</strong></td>${selected.map(c => `<td><a href="courses/${c.id}.html" class="btn btn-primary btn-sm">Open Syllabus</a></td>`).join("")}</tr>
+            </tbody>
+          </table>
+        `;
+        compSec.style.display = "block";
+        compSec.scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("clearCompareBtn").addEventListener("click", () => {
+        compareIds = [];
+        compSec.style.display = "none";
+        updateCompareUI();
+        render();
+      });
+
+      document.getElementById("closeCompareSection").addEventListener("click", () => {
+        compSec.style.display = "none";
+      });
+
+      btns.forEach(b => b.addEventListener("click", () => {
+        btns.forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        currentTrack = b.dataset.track;
+        render();
+      }));
+
+      search.addEventListener("input", render);
+      render();
+    });
+  </script>
+</body>
+</html>

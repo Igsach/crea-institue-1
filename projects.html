@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Projects | Crea Skill Institute</title>
+  <meta name="description" content="Explore demonstration student capstone projects built at Crea Skill Institute." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Student Projects</span></div>
+        <span class="eyebrow demo">Demonstration Student Portfolio</span>
+        <h1>Student Project Showcase</h1>
+        <p>Explore real-world capstone web applications, BI dashboards, AI retrieval tools, and UX case studies built during training.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="toolbar">
+          <div class="filter-pills" id="projFilters">
+            <button class="filter-btn active" data-cat="All">All Projects (6)</button>
+            <button class="filter-btn" data-cat="Technology">Technology</button>
+            <button class="filter-btn" data-cat="Creative & Digital">Creative & Digital</button>
+            <button class="filter-btn" data-cat="Professional & Vocational">Professional & Vocational</button>
+          </div>
+        </div>
+        <div class="grid-3" id="projectsGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("projectsGrid");
+      const btns = document.querySelectorAll("#projFilters .filter-btn");
+
+      function render(cat) {
+        const list = window.CREA_SKILL_DATA.studentProjects.filter(p => cat === "All" || p.category === cat);
+        grid.innerHTML = list.map(p => `
+          <div class="card card-media">
+            <div class="card-media-img"><img src="${p.thumb}" alt="${p.title}" loading="lazy" /></div>
+            <div class="card-media-body">
+              <span class="eyebrow teal" style="width:fit-content; font-size:0.7rem;">${p.category}</span>
+              <h3>${p.title}</h3>
+              <p style="font-size:0.82rem; font-weight:600; color:var(--primary); margin-bottom:6px;">👤 ${p.student}</p>
+              <p style="margin-bottom:10px;">${p.short}</p>
+              <div class="tag-row">${p.tech.map(t => `<span class="tech-tag">${t}</span>`).join("")}</div>
+              <a href="project-detail.html?id=${p.id}" class="btn btn-primary btn-sm" style="width:fit-content; margin-top:auto;">Open Project Case Study →</a>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      btns.forEach(b => b.addEventListener("click", () => {
+        btns.forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        render(b.dataset.cat);
+      }));
+      render("All");
+    });
+  </script>
+</body>
+</html>

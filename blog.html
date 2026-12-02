@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog & Resources | Crea Skill Institute</title>
+  <meta name="description" content="Career roadmaps, portfolio tips, and learning resources from Crea Skill Institute." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Blog & Resources</span></div>
+        <h1>Career Guides & Skill Resources</h1>
+        <p>Practical roadmaps, portfolio checklists, and industry insights for students, graduates, and career switchers.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="toolbar">
+          <div class="filter-pills" id="blogFilters">
+            <button class="filter-btn active" data-cat="All">All Articles</button>
+            <button class="filter-btn" data-cat="Career Readiness">Career Readiness</button>
+            <button class="filter-btn" data-cat="Data & Analytics">Data & Analytics</button>
+            <button class="filter-btn" data-cat="Design & Digital">Design & Digital</button>
+            <button class="filter-btn" data-cat="Career Guidance">Career Guidance</button>
+          </div>
+          <button type="button" class="btn btn-navy btn-sm" data-download-brochure="all">⬇ Download Program Catalog</button>
+        </div>
+        <div class="grid-2" id="blogGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("blogGrid");
+      const btns = document.querySelectorAll("#blogFilters .filter-btn");
+
+      function render(cat) {
+        const list = window.CREA_SKILL_DATA.blog.filter(b => cat === "All" || b.category === cat);
+        grid.innerHTML = list.map((b, i) => `
+          <article class="card card-media">
+            <div class="card-media-img"><img src="${b.img}" alt="${b.title}" loading="lazy" /></div>
+            <div class="card-media-body">
+              <span class="eyebrow teal" style="width:fit-content;">${b.category} • ${b.date} • ${b.readTime}</span>
+              <h2 style="font-size:1.3rem; margin-bottom:10px;">${b.title}</h2>
+              <p style="margin-bottom:12px;">${b.excerpt}</p>
+              <p id="post-${i}" style="display:none; color:var(--text); border-top:1px solid var(--border); padding-top:12px; margin-bottom:12px;">${b.content}</p>
+              <button type="button" class="btn btn-outline btn-sm read-btn" data-target="post-${i}" style="width:fit-content; margin-top:auto;">Read Full Guide</button>
+            </div>
+          </article>
+        `).join("");
+
+        grid.querySelectorAll(".read-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const el = document.getElementById(btn.dataset.target);
+            const open = el.style.display === "block";
+            el.style.display = open ? "none" : "block";
+            btn.textContent = open ? "Read Full Guide" : "Collapse Guide";
+          });
+        });
+      }
+
+      btns.forEach(b => b.addEventListener("click", () => {
+        btns.forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        render(b.dataset.cat);
+      }));
+      render("All");
+    });
+  </script>
+</body>
+</html>

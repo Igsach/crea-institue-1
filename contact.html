@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Crea Skill Institute</title>
+  <meta name="description" content="Contact Crea Skill Institute for course counselling, corporate training, and batch schedules." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Contact</span></div>
+        <h1>Contact Crea Skill Institute</h1>
+        <p>Connect with our academic counselors, book a lab visit, or message us on WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split" style="align-items:start;">
+        <div style="display:grid; gap:20px;">
+          <div class="card">
+            <span class="eyebrow">Campus & Counseling Desk</span>
+            <h3>Crea Skill Institute</h3>
+            <p style="margin:8px 0;">📍 3rd Floor, TechPark Hub, Innovation Avenue, Pune, Maharashtra 411045</p>
+            <p style="margin:6px 0;">📞 <strong>Phone (Demo):</strong> <a href="tel:+912000008400" style="color:var(--secondary);">+91 20 0000 8400</a></p>
+            <p style="margin:6px 0;">✉️ <strong>Email:</strong> admissions@creaskill-demo.example</p>
+            <p style="margin:6px 0;">🕒 <strong>Hours:</strong> Mon – Sat, 9:00 AM – 7:30 PM</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+              <a href="admissions.html#enquiry" class="btn btn-primary btn-sm">Admission Enquiry</a>
+              <a href="https://wa.me/919000084000?text=Hello%20Crea%20Skill%20Institute" target="_blank" rel="noopener" class="btn btn-teal btn-sm">WhatsApp Us</a>
+            </div>
+          </div>
+
+          <div class="card" style="padding:0; overflow:hidden;">
+            <iframe title="Crea Skill Institute Map" src="https://www.openstreetmap.org/export/embed.html?bbox=73.81%2C18.50%2C73.88%2C18.55&amp;layer=mapnik" style="width:100%; height:260px; border:0; display:block;" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <span class="eyebrow teal">Direct Message</span>
+          <h2 style="margin-bottom:8px;">Send Us a Message</h2>
+          <p style="color:var(--text-muted); margin-bottom:20px;">Have questions about syllabi, corporate training, or batch timings? Write to us.</p>
+          <form id="skillContactForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="scName">Your Name *</label>
+                <input class="form-control" id="scName" required placeholder="Full name" />
+                <span class="error-msg">Please enter your name.</span>
+              </div>
+              <div class="form-group">
+                <label for="scPhone">Mobile Number *</label>
+                <input class="form-control" id="scPhone" type="tel" required placeholder="10-digit mobile" />
+                <span class="error-msg">Enter a valid 10-digit mobile number.</span>
+              </div>
+              <div class="form-group full">
+                <label for="scEmail">Email Address *</label>
+                <input class="form-control" id="scEmail" type="email" required placeholder="you@example.com" />
+                <span class="error-msg">Enter a valid email address.</span>
+              </div>
+              <div class="form-group full">
+                <label for="scMsg">Message *</label>
+                <textarea class="form-control" id="scMsg" rows="4" required placeholder="How can our team help you?"></textarea>
+                <span class="error-msg">Please enter your message.</span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:18px;">Send Message</button>
+            <div id="scStatus" style="display:none;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.bindValidatedForm("skillContactForm", "scStatus", (form) => {
+        const n = form.querySelector("#scName").value.trim();
+        return `Thank you, ${n}! Your message has been received by Crea Skill Institute. We will reply shortly.`;
+      });
+    });
+  </script>
+</body>
+</html>
